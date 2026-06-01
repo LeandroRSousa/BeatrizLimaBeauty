@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tabela de Preços — Beatriz Lima Beauty. Confira nossos serviços de cílios, sobrancelhas e depilação.">
+  <title>Tabela de Preços — Beatriz Lima Beauty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    :root {
+      --light-bg:        #FAF9F7;
+      --light-surface:   #FFFFFF;
+      --light-border:    rgba(0,0,0,0.06);
+      --rose:            #B5445E;
+      --rose-hover:      #C9556F;
+      --rose-dark:       #8B2F47;
+      --blush:           #F0C8D4;
+      --gold:            #C89B78;
+      --text-dark:       #1A1220;
+      --text-muted:      #7A7585;
+      --radius-md:       12px;
+      --radius-lg:       20px;
+      --t: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .price-header {
+      text-align: center;
+      padding: 4rem 0 2rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      transition: color var(--t);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--rose); }
+    
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    .logo span { color: var(--gold); }
+    
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* ── TABS NAV ── */
+    .tabs-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.03);
+      padding: 6px;
+      border-radius: 50px;
+      margin-bottom: 3rem;
+      border: 1px solid var(--light-border);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.75rem 1.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 50px;
+      transition: all var(--t);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text-dark); }
+    .tab-btn.active {
+      background: var(--light-surface);
+      color: var(--rose);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* ── CONTENT PANELS ── */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PRICE LIST STYLE ── */
+    .menu-card {
+      background: var(--light-surface);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      border: 1px solid var(--light-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+      margin-bottom: 2rem;
+    }
+    .category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--light-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .category-title i {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.25rem;
+    }
+    .price-item:last-child { margin-bottom: 0; }
+    
+    .item-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: var(--light-surface);
+      padding-right: 8px;
+    }
+    .item-dots {
+      flex-grow: 1;
+      border-bottom: 1px dotted rgba(0,0,0,0.15);
+      margin-bottom: 4px;
+    }
+    .item-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--rose);
+      padding-left: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subseção de Manutenções */
+    .subsection-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER CTA ── */
+    .price-footer {
+      text-align: center;
+      padding: 2rem 0 4rem;
+      margin-top: auto;
+    }
+    .btn-booking {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--rose);
+      color: #fff;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background var(--t), transform var(--t), box-shadow var(--t);
+      box-shadow: 0 6px 20px rgba(181,68,94,0.2);
+    }
+    .btn-booking:hover {
+      background: var(--rose-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(181,68,94,0.35);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .price-header { padding: 2.5rem 0 1.5rem; }
+      .logo { font-size: 1.65rem; }
+      .tabs-nav { flex-direction: column; border-radius: var(--radius-md); padding: 4px; }
+      .tab-btn { justify-content: center; padding: 0.6rem 1rem; }
+      .menu-card { padding: 1.5rem; }
+      .price-item { align-items: flex-start; }
+      .item-dots { display: none; }
+      .item-name { padding-right: 0; }
+      .item-value { padding-left: 0; margin-left: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ════════════════════════ HEADER ════════════════════════ -->
+    <header class="price-header">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Voltar para o site
+      </a>
+      <h1 class="logo">Beatriz Lima <span>Beauty</span></h1>
+      <p class="subtitle">Menu de Serviços &amp; Valores</p>
+    </header>
+
+    <!-- ════════════════════════ TABS NAV ════════════════════════ -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-cilios')">
+        <i class="fas fa-eye"></i> Cílios
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-sobrancelhas')">
+        <i class="fas fa-sparkles"></i> Sobrancelhas
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-depilacao')">
+        <i class="fas fa-leaf"></i> Depilação
+      </button>
+    </nav>
+
+    <!-- ════════════════════════ PANELS ════════════════════════ -->
+    
+    <!-- ABA: CÍLIOS -->
+    <div id="tab-cilios" class="tab-panel active">
+      <div class="menu-card">
+        <h2 class="category-title"><i class="fas fa-eye"></i> Extensão de Cílios</h2>
+        
+        <div class="price-item">
+          <span class="item-name">Fio a fio</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 80,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume brasileiro</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 85,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume egípcio</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 90,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume russo</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 95,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Lash lifting</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 50,00</span>
+        </div>
+
+        <h3 class="subsection-title">Manutenções</h3>
+
+        <div class="price-item">
+          <span class="item-name">Fio a fio</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 50,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume brasileiro</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 55,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume egípcio</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 60,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Volume russo</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 65,00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: SOBRANCELHAS -->
+    <div id="tab-sobrancelhas" class="tab-panel">
+      <div class="menu-card">
+        <h2 class="category-title"><i class="fas fa-sparkles"></i> Design &amp; Sobrancelhas</h2>
+        
+        <div class="price-item">
+          <span class="item-name">Design personalizado</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 25,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Design personalizado com henna</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 35,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Brow lamination</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 50,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Micropigmentação</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 200,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Microhenna</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 100,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Retoque</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 50,00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: DEPILAÇÃO -->
+    <div id="tab-depilacao" class="tab-panel">
+      <div class="menu-card">
+        <h2 class="category-title"><i class="fas fa-leaf"></i> Depilação com Cera</h2>
+        
+        <div class="price-item">
+          <span class="item-name">Buço</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 7,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Queixo</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 7,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Facial</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 20,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Axila</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 18,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Braço</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 25,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Meia perna</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 23,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Perna completa</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 40,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Contorno simples</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 23,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Contorno completo</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 40,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Abdômen</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 30,00</span>
+        </div>
+        <div class="price-item">
+          <span class="item-name">Costas</span>
+          <span class="item-dots"></span>
+          <span class="item-value">R$ 30,00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════ FOOTER CTA ════════════════════════ -->
+    <footer class="price-footer">
+      <a href="https://api.whatsapp.com/send?phone=5585985934633&text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20servi%C3%A7o." target="_blank" class="btn-booking">
+        <i class="fab fa-whatsapp"></i> Agendar pelo WhatsApp
+      </a>
+    </footer>
+  </div>
+
+  <!-- ════════════════════════ SCRIPT ABAS ════════════════════════ -->
+  <script>
+    function switchTab(event, tabId) {
+      // Remove classe active de todos os botões e painéis
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+      // Adiciona classe active no botão clicado e no respectivo painel
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
